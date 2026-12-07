@@ -1313,7 +1313,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
 <!-- ============ 1PRAYER RESEARCH COLLECTIVE ============ -->
 <style>
 #research{--jr:#8f1d1d}
+#research .jr-top{display:flex;flex-direction:column-reverse;gap:30px;align-items:flex-start}
 #research .jr-head{max-width:68ch}
+#research .jr-seal{width:168px;height:auto;flex:none;align-self:center}
 #research .h-serif em{font-style:italic}
 #research .jr-ring{margin-top:22px;font-family:var(--font-mono,monospace);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--jr)}
 #research .jr-grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:40px}
@@ -1325,15 +1327,22 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
 #research .jr-btn:hover{opacity:.9}
 #research .jr-btn .jr-d{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.9}
 #research .jr-soon{font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--bone-dim)}
-@media(min-width:720px){#research .jr-grid{grid-template-columns:1fr 1fr}}
+@media(min-width:720px){
+  #research .jr-grid{grid-template-columns:1fr 1fr}
+  #research .jr-top{flex-direction:row;gap:48px;align-items:center;justify-content:space-between}
+  #research .jr-seal{width:230px;align-self:center;margin-left:auto}
+}
 </style>
 <section class="jr section-pad" id="research" style="background:var(--paper)">
   <div class="container">
     <p class="eyebrow" data-reveal><span class="dotmark"></span>Research &middot; 1Prayer Research Collective</p>
-    <div class="jr-head">
-      <h2 class="h-serif" data-reveal>An independent home for faith-driven <em>scholarship</em>.</h2>
-      <p class="lede" data-reveal>1Prayer Research Collective is an independent research publisher founded by Dennis Matthews Jr., built to give rigorous, faith-rooted work a scholarly home of its own. Its first title is the Journal of Theopoetecology.</p>
-      <p class="jr-ring" data-reveal>Faith &middot; Research &middot; Scholarship</p>
+    <div class="jr-top">
+      <div class="jr-head">
+        <h2 class="h-serif" data-reveal>An independent home for faith-driven <em>scholarship</em>.</h2>
+        <p class="lede" data-reveal>1Prayer Research Collective is an independent research publisher founded by Dennis Matthews Jr., built to give rigorous, faith-rooted work a scholarly home of its own. Its first title is the Journal of Theopoetecology.</p>
+        <p class="jr-ring" data-reveal>Faith &middot; Research &middot; Scholarship</p>
+      </div>
+      <img class="jr-seal" src="images/1prayer-seal.png" alt="1Prayer Research Collective seal" width="230" height="231" loading="lazy" data-reveal>
     </div>
     <div class="jr-grid">
       <div class="jr-card" data-reveal>
