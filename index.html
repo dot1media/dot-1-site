@@ -1043,6 +1043,17 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
 #cinemaroll .cr-card h3 .tag{margin-left:auto;font-family:var(--font-mono,monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);border:1px solid var(--line);border-radius:999px;padding:3px 9px}
 #cinemaroll .cr-card p{margin:0;font-size:.95rem;line-height:1.6;opacity:.74}
 #cinemaroll .cr-actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#cinemaroll .cr-shots{margin-top:50px}
+#cinemaroll .cr-shots-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+#cinemaroll .cr-shots-head h3{margin:0;font-size:1.05rem}
+#cinemaroll .cr-shots-nav{display:flex;gap:9px}
+#cinemaroll .cr-shots-nav button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer;font-size:20px;line-height:1;transition:border-color .2s,color .2s}
+#cinemaroll .cr-shots-nav button:hover{border-color:var(--red);color:var(--red)}
+#cinemaroll .cr-strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 10px}
+#cinemaroll .cr-strip::-webkit-scrollbar{display:none}
+#cinemaroll .cr-strip figure{margin:0;flex:0 0 auto;min-width:0;scroll-snap-align:center}
+#cinemaroll .cr-strip img{height:min(62vh,600px);width:auto;display:block;border-radius:20px;border:1px solid var(--line);box-shadow:0 10px 36px rgba(33,32,28,.16)}
+@media(max-width:560px){#cinemaroll .cr-strip img{height:70vh}}
 @media(min-width:720px){#cinemaroll .cr-top{grid-template-columns:auto 1fr;gap:40px}#cinemaroll .cr-grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 <section class="cinemaroll section-pad" id="cinemaroll" style="background:var(--paper)">
@@ -1069,6 +1080,38 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
       <div class="cr-card" data-reveal><h3><span class="d"></span>Multi-camera</h3><p>Save camera profiles, pick the active camera, and roll record across all of them at once.</p></div>
       <div class="cr-card" data-reveal><h3><span class="d"></span>Monitoring</h3><p>Zebra, false color, focus peaking, and a tally light, so you can trust what you are seeing.</p></div>
     </div>
+
+    <div class="cr-shots" data-reveal>
+      <div class="cr-shots-head">
+        <h3>See it in action</h3>
+        <div class="cr-shots-nav">
+          <button type="button" class="cr-prev" aria-label="Previous screenshot">&lsaquo;</button>
+          <button type="button" class="cr-next" aria-label="Next screenshot">&rsaquo;</button>
+        </div>
+      </div>
+      <div class="cr-strip" id="crStrip" tabindex="0" role="group" aria-label="CinemaRoll screenshots">
+        <figure><img src="images/cinemaroll-shot-01.jpg" alt="CinemaRoll live monitoring: live view, histogram, and monitoring tools" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-02.jpg" alt="CinemaRoll camera control: ISO, shutter, iris, and white balance" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-03.jpg" alt="CinemaRoll Focus Studio: set focus points and timed transitions" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-04.jpg" alt="CinemaRoll multi-camera: match settings and monitor status" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-05.jpg" alt="CinemaRoll cine tools: timecode, depth of field, and more" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-06.jpg" alt="CinemaRoll shot planning: organize your shots before you roll" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-07.jpg" alt="CinemaRoll take logging: log timecode, settings, and thumbnails" loading="lazy"></figure>
+        <figure><img src="images/cinemaroll-shot-08.jpg" alt="CinemaRoll Pro: advanced tools for your production" loading="lazy"></figure>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var strip=document.getElementById('crStrip'); if(!strip) return;
+      var sec=document.getElementById('cinemaroll');
+      var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+      function step(dir){var f=strip.querySelector('figure');var w=f?f.getBoundingClientRect().width+16:320;strip.scrollBy({left:dir*w,behavior:reduce?'auto':'smooth'});}
+      var p=sec.querySelector('.cr-prev'),n=sec.querySelector('.cr-next');
+      if(p)p.addEventListener('click',function(){step(-1);});
+      if(n)n.addEventListener('click',function(){step(1);});
+      strip.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
+    })();
+    </script>
 
     <div class="cr-actions" data-reveal>
       <a class="btn" href="mailto:contact@dot1.media?subject=CinemaRoll%20early%20access"><span class="b-dot"></span>Request early access</a>
