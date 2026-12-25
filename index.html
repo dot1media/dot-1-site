@@ -677,7 +677,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
         "name": "Book a session",
         "target": {
           "@type": "EntryPoint",
-          "urlTemplate": "https://dotonemedia.as.me/",
+          "urlTemplate": "https://portal.dot1.media",
           "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"]
         }
       }
@@ -741,7 +741,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
     </nav>
     <div style="display:flex;align-items:center;gap:22px">
       <span class="timecode"><span class="rec"></span><span id="tc">TC 00:00:00:00</span></span>
-      <a class="nav-cta" data-acuity href="https://dotonemedia.as.me/" target="_blank" rel="noopener">Start a project</a>
+      <a class="nav-cta" data-book href="https://portal.dot1.media" target="_blank" rel="noopener">Start a project</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
@@ -867,7 +867,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
         <span class="work-num">PROJECT / 01</span>
         <h3>The Narrow Gate</h3>
         <p>Corporate documentary-style cinematography, crafted with precision. Immersive sound, deliberate lighting, and thoughtful set design transform an idea into a visual experience that connects and inspires.</p>
-        <a class="btn" data-acuity href="https://dotonemedia.as.me/" target="_blank" rel="noopener"><span class="b-dot"></span>Book this style</a>
+        <a class="btn" data-book href="https://portal.dot1.media" target="_blank" rel="noopener"><span class="b-dot"></span>Book this style</a>
       </div>
     </article>
 
@@ -1086,9 +1086,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
 <section class="portal section-pad" id="portal" style="background:var(--paper);padding-top:clamp(34px,5vw,64px)">
   <div class="container">
     <div class="portal-card" style="border:1px solid var(--line);border-radius:22px;background:#fff;padding:clamp(30px,5vw,60px);box-shadow:0 2px 44px rgba(33,32,28,.05)">
-      <p class="eyebrow" data-reveal><span class="dotmark"></span>Early Access · Client Portal</p>
+      <p class="eyebrow" data-reveal><span class="dotmark"></span>Client Portal</p>
       <h2 class="h-display" data-reveal>Book, sign, and pay<br>in <em>one place</em><span style="color:var(--red)">.</span></h2>
-      <p class="lede" data-reveal style="max-width:60ch">We've built a new client portal for Dot One Media. Reserve your session, sign your agreements, pay securely, and follow your project from first booking to final delivery, all from a single link. It's in early access now, and we'd be honored to have you try it.</p>
+      <p class="lede" data-reveal style="max-width:60ch">Every session starts here. Reserve your date in real time, sign your agreements, pay your retainer securely, and follow your project from first booking to final delivery, all from a single login.</p>
       <div class="services-list" data-reveal style="margin-top:26px">
         <span>Reserve your session in real time</span>
         <span>Sign agreements online</span>
@@ -1096,10 +1096,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
         <span>Track your project to final delivery</span>
       </div>
       <div class="portal-actions" data-reveal style="margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;align-items:center">
-        <a class="btn btn--gold" href="https://portal.dot1.media" target="_blank" rel="noopener"><span class="b-dot"></span>Try the new portal</a>
-        <a class="btn" data-acuity href="https://dotonemedia.as.me/" target="_blank" rel="noopener"><span class="b-dot"></span>Prefer the classic scheduler? Book on Acuity</a>
+        <a class="btn btn--gold" data-book href="https://portal.dot1.media" target="_blank" rel="noopener"><span class="b-dot"></span>Book your session</a>
+        <a class="link-underline" href="https://portal.dot1.media" target="_blank" rel="noopener">Already a client? Sign in</a>
       </div>
-      <p class="mono-note" data-reveal style="margin-top:22px;color:var(--bone-dim);font-size:12px;letter-spacing:.04em">Early access · Your existing Acuity booking still works exactly as before.</p>
+      <p class="mono-note" data-reveal style="margin-top:22px;color:var(--bone-dim);font-size:12px;letter-spacing:.04em">Reserve, sign, and pay online · Book your next session in minutes.</p>
     </div>
   </div>
 </section>
@@ -1448,7 +1448,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
     <h2 class="h-display" data-reveal>Let's create<br>with <em>purpose</em><span style="color:var(--red)">.</span></h2>
     <p class="lede" data-reveal style="text-align:center">Your story deserves to be told. Tell us where it begins.</p>
     <div class="contact-actions" data-reveal>
-      <a class="btn btn--gold" data-acuity href="https://dotonemedia.as.me/" target="_blank" rel="noopener"><span class="b-dot"></span>Schedule a session</a>
+      <a class="btn btn--gold" data-book href="https://portal.dot1.media" target="_blank" rel="noopener"><span class="b-dot"></span>Schedule a session</a>
       <a class="btn" href="mailto:contact@dot1.media"><span class="b-dot"></span>contact@dot1.media</a>
       <a class="btn" href="tel:+19072034993"><span class="b-dot"></span>907·203·4993</a>
       <a class="btn tip-open" href="#"><span class="b-dot"></span>Submit a news tip</a>
@@ -1523,8 +1523,8 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;background:var(--ink
     });
   }
 
-  if (A.acuityUrl){
-    document.querySelectorAll('[data-acuity]').forEach(function(a){ a.href = A.acuityUrl; });
+  if (A.bookingUrl){
+    document.querySelectorAll('[data-book]').forEach(function(a){ a.href = A.bookingUrl; });
   }
   // YouTube videos: any element with data-yt-key resolves from SITE_ASSETS
   document.querySelectorAll('[data-yt-key]').forEach(function(el){

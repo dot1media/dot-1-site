@@ -20,7 +20,7 @@ window.SITE_ASSETS = {
   "teamDennis": "images/Zaddy.jpeg",
   "teamBrittany": "images/brittany.jpeg",
   "bookCover": "images/TheopoetecologyCover.png",
-  "acuityUrl": "https://dotonemedia.as.me/",
+  "bookingUrl": "https://portal.dot1.media",
   "photos": [
     {
       "url": "images/maternity.jpg",

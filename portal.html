@@ -139,7 +139,7 @@ textarea{width:100%;height:260px;background:#0a0908;border:1px solid var(--line)
   <section class="group" id="g-news"><h2>Discernt</h2><p>App icon and the three phone screenshots.</p></section>
   <section class="group" id="g-team"><h2>Team</h2><p>Portraits for Dennis and Brittany.</p></section>
   <section class="group" id="g-book"><h2>Book Cover</h2><p>Optional — leave blank to keep the designed typographic cover.</p></section>
-  <section class="group" id="g-schedule"><h2>Scheduling</h2><p>The Acuity link behind every “Book / Schedule” button on the site.</p></section>
+  <section class="group" id="g-schedule"><h2>Scheduling</h2><p>The portal booking link behind every “Book / Schedule” button on the site.</p></section>
 </div>
 
 <div class="actionbar">
@@ -196,7 +196,7 @@ textarea{width:100%;height:260px;background:#0a0908;border:1px solid var(--line)
     teamDennis: CDN + '408eb4e3-2d4e-4203-9078-b44315680c3b/ZaddyFall2025-29.jpeg?format=1200w',
     teamBrittany: CDN + '950f5f5f-e331-48cc-bab9-c9101feaab8f/me2025-29.jpeg?format=1200w',
     bookCover: '',
-    acuityUrl: 'https://dotonemedia.as.me/',
+    bookingUrl: 'https://portal.dot1.media',
     photos: [
       { url: CDN + '588d342d-6e27-4580-83e5-b23fbb833839/Brianna%27sMaternitySession-77.jpg?format=1200w', caption: 'Maternity — Alaska' },
       { url: CDN + '7edafe89-bac8-4ec3-a1ab-9764ec902f55/WiltseFamily-102.jpg?format=1200w', caption: 'Family session' },
@@ -228,7 +228,7 @@ textarea{width:100%;height:260px;background:#0a0908;border:1px solid var(--line)
     { key:'teamDennis',   group:'g-team',    label:'Dennis Matthews Jr.',    where:'Team' },
     { key:'teamBrittany', group:'g-team',    label:'Brittany Matthews',      where:'Team' },
     { key:'bookCover',    group:'g-book',    label:'Book cover (optional)',  where:'Theopoetecology' },
-    { key:'acuityUrl',    group:'g-schedule', label:'Acuity scheduling link', where:'All Book buttons', link:true }
+    { key:'bookingUrl',   group:'g-schedule', label:'Portal booking link', where:'All Book buttons', link:true }
   ];
 
   var state = JSON.parse(JSON.stringify(DEFAULTS));
